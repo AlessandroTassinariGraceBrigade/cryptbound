@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#100e20" />
+    <meta name="description" content="A pixel art dungeon solitaire adventure. Survive the deck in Classic, Relic Hunt and Hexbound." />
+    <link rel="icon" href="./art/logo.png?inline" />
+    <title>Cryptbound · Dungeon Solitaire</title>
+  </head>
+  <body>
+    <div id="landscape" aria-hidden="true">
+      <div class="torch"></div><div class="torch"></div>
+      <div class="embers"></div>
+    </div>
+    <header>
+      <div class="brand"><img src="./art/logo.png" alt="" /><h1>Cryptbound</h1></div>
+      <button id="mode" data-click="modes" aria-haspopup="dialog"></button>
+      <nav aria-label="Game controls">
+        <button data-click="how" aria-label="How to play" aria-haspopup="dialog"></button>
+        <span class="divider"></span>
+        <button data-click="stats" aria-label="Run records" title="Run records" aria-haspopup="dialog"></button>
+        <button data-click="sound"></button>
+      </nav>
+    </header>
+    <main>
+      <div class="game">
+        <section class="room" aria-label="Dungeon">
+          <button class="deck" data-click="deck" aria-haspopup="dialog"></button>
+          <div class="room-title" aria-live="polite"></div>
+          <button class="skip" data-click="skip"></button>
+        </section>
+        <section id="slots" aria-label="Room cards"></section>
+        <section id="hud" aria-label="Player"></section>
+        <footer>
+          <button data-click="undo" aria-label="Undo" title="Undo (U)"></button>
+          <div id="message" aria-live="polite"></div>
+          <button data-click="restart" aria-haspopup="dialog"></button>
+        </footer>
+      </div>
+    </main>
+    <dialog aria-labelledby="modal-heading"></dialog>
+    <div id="notice" role="status"></div>
+    <script type="module" src="./src/main.ts"></script>
+  </body>
+</html>
